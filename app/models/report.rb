@@ -116,6 +116,7 @@ class Report
   include Reports::PostEdits
   include Reports::Posts
   include Reports::ProfileViews
+  include Reports::RecoveredPosts
   include Reports::Signups
   include Reports::AdminLogins
   include Reports::StorageStats

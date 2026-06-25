@@ -1516,6 +1516,11 @@ en:
       xaxis: "Day"
       yaxis: "Number of deleted posts"
       description: "Number of posts that were soft-deleted during this period."
+    recovered_posts:
+      title: "Recovered Posts"
+      xaxis: "Day"
+      yaxis: "Number of recovered posts"
+      description: "Number of soft-deleted posts that were recovered (un-deleted) during this period."
     posts:
       title: "Posts"
       xaxis: "Day"

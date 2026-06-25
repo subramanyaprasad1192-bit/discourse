@@ -1367,6 +1367,69 @@ RSpec.describe Report do
     end
   end
 
+  describe "recovered_posts" do
+    let(:report) { Report.find("recovered_posts") }
+
+    include_examples "no data"
+
+    context "with data" do
+      include_examples "with data x/y"
+
+      before(:each) do
+        user = Fabricate(:user)
+        topic = Fabricate(:topic, user: user)
+        topic_with_category_id = Fabricate(:topic, category: category_2, user: user)
+
+        in_range_1 = Fabricate(:post, topic: topic, user: user)
+        in_range_2 = Fabricate(:post, topic: topic_with_category_id, user: user)
+        in_range_3 = Fabricate(:post, topic: topic, user: user)
+        out_of_range = Fabricate(:post, topic: topic, user: user)
+
+        # An unrelated UserHistory row that must NOT be counted.
+        UserHistory.create!(action: UserHistory.actions[:change_site_setting], acting_user_id: user.id)
+
+        [in_range_1, in_range_2, in_range_3].each do |post|
+          UserHistory.create!(
+            action: UserHistory.actions[:recover_post],
+            acting_user_id: user.id,
+            post_id: post.id,
+          )
+        end
+
+        UserHistory.create!(
+          action: UserHistory.actions[:recover_post],
+          acting_user_id: user.id,
+          post_id: out_of_range.id,
+          created_at: 45.days.ago,
+        )
+      end
+
+      it "excludes unrelated UserHistory actions" do
+        expect(report.total).to eq(4)
+      end
+
+      context "with category filtering" do
+        let(:report) { Report.find("recovered_posts", filters: { category: category_2.id }) }
+
+        include_examples "category filtering"
+
+        context "with subcategories" do
+          let(:report) do
+            Report.find(
+              "recovered_posts",
+              filters: {
+                category: category_1.id,
+                include_subcategories: true,
+              },
+            )
+          end
+
+          include_examples "category filtering on subcategories"
+        end
+      end
+    end
+  end
+
   describe "posts" do
     let(:report) { Report.find("posts") }
 

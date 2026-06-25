@@ -86,6 +86,13 @@ Performed:
 - Manual line-length audit on all changed files — every line ≤ 100 chars,
   matching the codebase's RuboCop layout rules.
 
+In addition, `scripts/verify_deleted_posts_report.rb` was executed against
+an in-memory sqlite3 ActiveRecord schema (gems: `activerecord`,
+`activesupport`, `sqlite3`) — **all 16 assertions passed**, covering the
+daily series, total, prev30Days, never-deleted exclusion, private-message
+exclusion, whisper-post exclusion, category filter, and subcategory
+rollup, for both `Reports::DeletedPosts` and `Reports::RecoveredPosts`.
+
 Not performed in this environment:
 
 - `bin/rspec spec/models/report_spec.rb` and `bin/rubocop` could not be
