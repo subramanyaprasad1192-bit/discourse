@@ -69,3 +69,27 @@ day of `deleted_at`, within `[report.start_date, report.end_date]`.
 > comment, indentation/formatting, and i18n placement/indentation (YAML keys
 > manually verified). These commands should be run in a proper Discourse dev
 > environment to confirm green specs and clean rubocop before merge.
+
+### Follow-up: toolchain install attempt (2026-06-25/26)
+
+A later session attempted to provision the backend toolchain on this Windows
+host:
+
+- **Ruby 3.3.11 + bundler + gem** — installed successfully via `winget`
+  (RubyInstaller, user scope, no admin), at `C:\Ruby33-x64`.
+- **MSYS2 / mingw dev toolchain** — installed via `ridk install` (gcc 15.2.0
+  present at `…/msys64/ucrt64/bin`).
+- **rubocop / rspec** — **could not be installed.** Their dependency chain pulls
+  the `prism` gem, whose native extension fails to compile under this RubyInstaller
+  mingw setup: `gem install`'s build subprocess resolves `gcc` against a baked-in
+  PATH where Git's incompatible mingw `gcc` shadows the ucrt64 one, so
+  `mkmf find_header "ruby.h"` fails. A manual compile with ucrt64 `gcc` first on
+  PATH succeeds, but the gem-build subprocess can't be made to use it without
+  rebuilding RubyInstaller's config. **Postgres/Redis were not installed**
+  (`choco install` requires admin elevation, which this session lacks).
+- **WSL** — not installed (requires admin + a reboot, which can't be completed
+  autonomously).
+
+Net: `bin/rspec` and `bin/rubocop` remain unrun **on this machine**; the Ruby
+changes are unchanged from the mirrored-convention implementation above and
+still need verification in a real Discourse dev environment.

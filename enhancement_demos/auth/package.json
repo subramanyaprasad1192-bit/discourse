@@ -1,0 +1,19 @@
+{
+  "name": "forgot-reset-password-demo",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Standalone forgot-password / reset-password flow (decoupled from Discourse Ember)",
+  "scripts": {
+    "dev": "vite --open",
+    "build": "vite build",
+    "preview": "vite preview --open",
+    "open": "vite build && vite preview --open",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "jsdom": "^25.0.0",
+    "vite": "^5.4.0",
+    "vitest": "^2.0.5"
+  }
+}

@@ -1,0 +1,25 @@
+:root {
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  color: #1f2933;
+}
+body { margin: 0; background: #f5f7fa; }
+.dashboard { max-width: 880px; margin: 2rem auto; padding: 1.5rem; }
+header h1 { margin: 0 0 0.25rem; }
+.description { color: #52606d; margin-top: 0; }
+.stats { display: flex; flex-wrap: wrap; gap: 1rem; margin: 1.5rem 0; }
+.stat {
+  background: #fff; border-radius: 10px; padding: 1rem 1.25rem;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08); min-width: 130px;
+}
+.stat-value { font-size: 1.6rem; font-weight: 700; }
+.stat-label { color: #7b8794; font-size: 0.8rem; }
+.chart {
+  display: flex; align-items: flex-end; gap: 12px; height: 200px;
+  background: #fff; border-radius: 10px; padding: 1rem;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+.bar-col { display: flex; flex-direction: column; align-items: center; flex: 1; }
+.bar { width: 70%; background: #d64545; border-radius: 4px 4px 0 0; }
+.bar-x { font-size: 0.7rem; color: #7b8794; margin-top: 4px; }
+.loading, .error { text-align: center; margin: 4rem; color: #52606d; }
+.error { color: #cf1124; }
