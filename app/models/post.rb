@@ -1039,6 +1039,29 @@ class Post < ActiveRecord::Base
     result.group("date(posts.created_at)").order("date(posts.created_at)").count
   end
 
+  def self.deleted_posts_count_per_day(
+    start_date,
+    end_date,
+    category_id = nil,
+    include_subcategories = false
+  )
+    result =
+      only_deleted
+        .public_posts
+        .where(post_type: Post.types[:regular])
+        .where("posts.deleted_at >= ? AND posts.deleted_at <= ?", start_date, end_date)
+
+    if category_id
+      if include_subcategories
+        result = result.where("topics.category_id IN (?)", Category.subcategory_ids(category_id))
+      else
+        result = result.where("topics.category_id = ?", category_id)
+      end
+    end
+
+    result.group("date(posts.deleted_at)").order("date(posts.deleted_at)").count
+  end
+
   def self.private_messages_count_per_day(start_date, end_date, topic_subtype)
     private_posts
       .with_topic_subtype(topic_subtype)

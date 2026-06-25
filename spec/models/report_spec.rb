@@ -1348,6 +1348,72 @@ RSpec.describe Report do
     end
   end
 
+  describe "deleted_posts" do
+    let(:report) { Report.find("deleted_posts") }
+
+    include_examples "no data"
+
+    context "with data" do
+      fab!(:user)
+
+      before(:each) do
+        topic = Fabricate(:topic, user: user)
+        topic_with_category = Fabricate(:topic, category: category_2, user: user)
+
+        # three posts deleted today (counted), plus one deleted 45 days ago (prev30Days)
+        deleted_today = [
+          Fabricate(:post, topic: topic, user: user),
+          Fabricate(:post, topic: topic_with_category, user: user),
+          Fabricate(:post, topic: topic, user: user),
+        ]
+        deleted_today.each { |p| p.update_columns(deleted_at: Time.zone.now) }
+
+        old =
+          Fabricate(:post, created_at: 45.days.ago, topic: topic, user: user)
+        old.update_columns(deleted_at: 45.days.ago)
+
+        # a regular, non-deleted post that must be ignored
+        Fabricate(:post, topic: topic, user: user)
+      end
+
+      it "returns today's data" do
+        expect(report.data.select { |v| v[:x].today? }).to be_present
+      end
+
+      it "counts only deleted posts in range" do
+        expect(report.data[0][:y]).to eq 3
+      end
+
+      it "returns total of all deleted posts" do
+        expect(report.total).to eq 4
+      end
+
+      it "returns previous 30 day's data" do
+        expect(report.prev30Days).to be_present
+      end
+
+      context "with category filtering" do
+        let(:report) { Report.find("deleted_posts", filters: { category: category_2.id }) }
+
+        include_examples "category filtering"
+
+        context "with subcategories" do
+          let(:report) do
+            Report.find(
+              "deleted_posts",
+              filters: {
+                category: category_1.id,
+                include_subcategories: true,
+              },
+            )
+          end
+
+          include_examples "category filtering on subcategories"
+        end
+      end
+    end
+  end
+
   # TODO: time_to_first_response
 
   describe "topics_with_no_response" do
