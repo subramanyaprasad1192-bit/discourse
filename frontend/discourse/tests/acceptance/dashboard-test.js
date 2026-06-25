@@ -103,6 +103,28 @@ acceptance("Dashboard", function (needs) {
       .exists("moderators activity report");
   });
 
+  test("moderation deletions tab renders both new reports", async function (assert) {
+    await visit("/admin");
+
+    assert
+      .dom(".dashboard .navigation-item.moderation-deletions")
+      .exists("the Deletions sub-tab is shown alongside Moderation");
+
+    await click(
+      ".dashboard .navigation-item.moderation-deletions .navigation-link"
+    );
+
+    assert
+      .dom(".admin-report.deleted-posts")
+      .exists("deleted_posts report rendered");
+    assert
+      .dom(".admin-report.recovered-posts")
+      .exists("recovered_posts report rendered");
+    assert
+      .dom(".custom-date-range-button")
+      .exists("custom date range button on the Deletions tab");
+  });
+
   test("activity metrics", async function (assert) {
     await visit("/admin");
 

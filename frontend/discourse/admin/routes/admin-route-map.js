@@ -7,6 +7,10 @@ export default function () {
         path: "/dashboard/moderation",
         resetNamespace: true,
       });
+      this.route("admin.dashboardModerationDeletions", {
+        path: "/dashboard/moderation-deletions",
+        resetNamespace: true,
+      });
       this.route("admin.dashboardSecurity", {
         path: "/dashboard/security",
         resetNamespace: true,

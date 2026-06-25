@@ -42,6 +42,29 @@ so categories work identically to the Posts/Deleted Posts reports.
 In both reports, the category filter (and `include_subcategories`) mirrors
 `Reports::Posts` exactly.
 
+## Frontend (Ember) — Deletions dashboard sub-tab
+
+A new sub-tab — **Deletions** — under the existing Moderation tab in the
+admin dashboard renders both reports using Discourse's existing
+`AdminReport` component. No new framework, no React/Angular bolted onto an
+Ember app — same component the General/Moderation/Security tabs use.
+
+Wiring:
+
+- `routes/admin-route-map.js` — registers `admin.dashboardModerationDeletions`
+  at `/admin/dashboard/moderation-deletions`.
+- `controllers/admin/dashboard-moderation-deletions.js` — extends
+  `AdminDashboardTabController` (same as the Moderation tab) so it inherits
+  `period`, `startDate`, `endDate`, `filters`, `setPeriod`, and
+  `setCustomDateRange` with no extra plumbing.
+- `templates/admin/dashboard-moderation-deletions.gjs` — renders two
+  `<AdminReport>` instances (`deleted_posts`, `recovered_posts`) with the
+  same date-range selector and filter shape as the sibling tabs.
+- `templates/admin/dashboard.gjs` — adds the nav link, guarded by the same
+  `isModerationTabVisible` site setting that already controls the parent
+  Moderation tab.
+- `config/locales/client.en.yml` — adds `moderation_deletions_tab` label.
+
 ## Files touched
 
 | File | Change |
@@ -54,6 +77,13 @@ In both reports, the category filter (and `include_subcategories`) mirrors
 | `ENHANCEMENT_NOTES.md` | Engineering notes for the deleted-posts change |
 | `scripts/verify_deleted_posts_report.rb` | Standalone sqlite+ActiveRecord verifier (developer aid; not run in CI) |
 | `scripts/setup-dev.ps1` | One-shot admin-PowerShell bootstrap that provisions WSL2+Ubuntu+Postgres+Redis+Ruby and runs the real `bin/rspec` + `bin/rubocop` |
+| `frontend/discourse/admin/routes/admin-route-map.js` | Registers the new sub-route |
+| `frontend/discourse/admin/controllers/admin/dashboard-moderation-deletions.js` | **NEW** controller |
+| `frontend/discourse/admin/templates/admin/dashboard-moderation-deletions.gjs` | **NEW** template rendering both reports via `AdminReport` |
+| `frontend/discourse/admin/templates/admin/dashboard.gjs` | Adds the nav link |
+| `config/locales/client.en.yml` | New `moderation_deletions_tab` label |
+| `frontend/discourse/tests/acceptance/dashboard-test.js` | QUnit acceptance test for the new sub-tab |
+| `frontend/discourse/tests/fixtures/reports-bulk.js` | Fixture entries for `deleted_posts` and `recovered_posts` |
 
 `Report::SCHEMA_VERSION` is intentionally not bumped — brand-new reports
 need no cache invalidation. No DB migration is required.

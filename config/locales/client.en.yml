@@ -7079,6 +7079,7 @@ en:
         all_reports: "All reports"
         general_tab: "General"
         moderation_tab: "Moderation"
+        moderation_deletions_tab: "Deletions"
         security_tab: "Security"
         reports_tab: "Reports"
         report_filter_any: "any"

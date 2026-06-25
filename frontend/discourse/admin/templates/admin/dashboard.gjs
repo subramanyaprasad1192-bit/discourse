@@ -84,6 +84,15 @@ export default <template>
               {{i18n "admin.dashboard.moderation_tab"}}
             </LinkTo>
           </li>
+
+          <li class="navigation-item moderation-deletions">
+            <LinkTo
+              @route="admin.dashboardModerationDeletions"
+              class="navigation-link"
+            >
+              {{i18n "admin.dashboard.moderation_deletions_tab"}}
+            </LinkTo>
+          </li>
         {{/if}}
 
         {{#if @controller.isSecurityTabVisible}}

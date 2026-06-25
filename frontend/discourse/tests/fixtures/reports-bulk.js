@@ -159,6 +159,24 @@ admin_logins.type = "admin_logins";
 admin_logins.modes = ["table"];
 admin_logins.report_key = `reports:admin_logins:start:end:[:prev_period]:50:${SCHEMA_VERSION}`;
 
+const deleted_posts = JSON.parse(JSON.stringify(page_view_total_reqs));
+deleted_posts.type = "deleted_posts";
+deleted_posts.title = "Deleted Posts";
+deleted_posts.xaxis = "Day";
+deleted_posts.yaxis = "Number of deleted posts";
+deleted_posts.description = "Number of posts soft-deleted during this period.";
+deleted_posts.modes = ["chart", "table"];
+deleted_posts.report_key = `reports:deleted_posts:start:end:[:prev_period]:50:${SCHEMA_VERSION}`;
+
+const recovered_posts = JSON.parse(JSON.stringify(page_view_total_reqs));
+recovered_posts.type = "recovered_posts";
+recovered_posts.title = "Recovered Posts";
+recovered_posts.xaxis = "Day";
+recovered_posts.yaxis = "Number of recovered posts";
+recovered_posts.description = "Number of posts recovered during this period.";
+recovered_posts.modes = ["chart", "table"];
+recovered_posts.report_key = `reports:recovered_posts:start:end:[:prev_period]:50:${SCHEMA_VERSION}`;
+
 const reportsBulkFixtures = {
   "/admin/reports/bulk": {
     reports: [
@@ -169,6 +187,8 @@ const reportsBulkFixtures = {
       signups_timeout,
       page_view_total_reqs,
       admin_logins,
+      deleted_posts,
+      recovered_posts,
     ],
   },
 };

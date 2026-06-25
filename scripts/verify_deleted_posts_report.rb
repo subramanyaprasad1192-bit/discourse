@@ -283,6 +283,26 @@ Report.report_recovered_posts(report)
 assert "subcategory rollup recovery in range = 1",                report.data.sum { |r| r[:y] } == 1
 assert "subcategory rollup recovery total = 1",                   report.total == 1
 
+# ============================================================================
+# Part III — Shape of the data the admin Reports API will serialize
+# ============================================================================
+# Discourse's Report#as_json wraps a small set of attributes (type, data,
+# total, prev30Days, available_filters, ...). The concerns under test write
+# directly to report.data / report.total / report.prev30Days, so we assert
+# that those have exactly the shape AdminReport (frontend) expects to consume.
+puts ""
+puts "Case H — serialised data shape (what the admin Reports API will return)"
+
+report = Report.new(start_date: now - 7.days, end_date: now + 1.day)
+Report.report_deleted_posts(report)
+
+assert "data is an Array",                       report.data.is_a?(Array)
+assert "every datum has keys :x and :y",         report.data.all? { |d| d.key?(:x) && d.key?(:y) }
+assert "every :y is an Integer",                 report.data.all? { |d| d[:y].is_a?(Integer) }
+assert "total is an Integer",                    report.total.is_a?(Integer)
+assert "prev30Days is an Integer",               report.prev30Days.is_a?(Integer)
+assert "available_filters includes 'category'",  report.available_filters.key?("category")
+
 if @failed
   puts ""
   puts "VERIFIER FAILED"
