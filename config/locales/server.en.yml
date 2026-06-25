@@ -1511,6 +1511,11 @@ en:
       xaxis: "Day"
       yaxis: "Number of new topics"
       description: "New topics created during this period."
+    deleted_posts:
+      title: "Deleted Posts"
+      xaxis: "Day"
+      yaxis: "Number of deleted posts"
+      description: "Number of posts that were soft-deleted during this period."
     posts:
       title: "Posts"
       xaxis: "Day"

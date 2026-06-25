@@ -102,6 +102,7 @@ class Report
   include Reports::SiteTraffic
   include Reports::DailyEngagedUsers
   include Reports::DauByMau
+  include Reports::DeletedPosts
   include Reports::Emails
   include Reports::Flags
   include Reports::FlagsStatus
